@@ -1170,31 +1170,57 @@ body.claro article {
     box-shadow: 0 8px 24px rgba(95, 15, 64, 0.12);
 }
 
-/* ==========================================
-   TRANSIÇÃO ENTRE PÁGINAS (VIEW TRANSITIONS)
-   ========================================== */
+/* Ativa transição automática entre páginas HTML do mesmo domínio */
 @view-transition {
-    navigation: auto;
+  navigation: auto;
 }
 
+/* Mantém o header fixo/estável durante a troca de página */
 header {
-    view-transition-name: main-header;
+  view-transition-name: site-header;
 }
 
+/* Mantém o botão voltar ao topo estável durante a troca */
+.btn-topo {
+  view-transition-name: back-to-top;
+}
+
+/* Página antiga saindo */
 ::view-transition-old(root) {
-    animation: 0.3s ease-out both sairPagina;
+  animation: pageFadeSlideOut 0.28s cubic-bezier(0.4, 0, 0.2, 1) both;
 }
 
+/* Página nova entrando */
 ::view-transition-new(root) {
-    animation: 0.3s ease-in both entrarPagina;
+  animation: pageFadeSlideIn 0.28s cubic-bezier(0.4, 0, 0.2, 1) both;
 }
 
-@keyframes sairPagina {
-    from { opacity: 1; transform: translateY(0); }
-    to   { opacity: 0; transform: translateY(-10px); }
+@keyframes pageFadeSlideOut {
+  from {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
 }
 
-@keyframes entrarPagina {
-    from { opacity: 0; transform: translateY(10px); }
-    to   { opacity: 1; transform: translateY(0); }
+@keyframes pageFadeSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Respeita quem prefere menos movimento no sistema */
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation: none !important;
+  }
 }
