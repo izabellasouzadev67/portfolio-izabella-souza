@@ -1224,3 +1224,78 @@ header {
     animation: none !important;
   }
 }
+.botao-interativo {
+  background-color: #FEEAC7;
+  color: #343A40;
+  padding: 12px 24px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* Sobe um pouco e ganha sombra ao passar o mouse */
+.botao-interativo:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 20px rgba(98, 0, 234, 0.3);
+}
+
+/* Afunda levemente no momento do clique */
+.botao-interativo:active {
+  transform: translateY(1px);
+}
+.icone-flutuante {
+  display: inline-block;
+  animation: flutuar 3s ease-in-out infinite;
+}
+
+@keyframes flutuar {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-8px); /* Sobe 8 pixels */
+  }
+}
+.icone-social {
+  display: inline-block;
+  font-size: 24px;
+  color: #555;
+  transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275), color 0.3s ease;
+}
+
+.icone-social:hover {
+  transform: translateY(-5px) scale(1.15); /* Sobe e aumenta um pouco */
+  color: #343A40; /* Troque pela cor principal do seu site */
+}
+.icone-giro {
+  display: inline-block;
+  transition: transform 0.5s ease;
+}
+
+.icone-giro:hover {
+  transform: rotate(360deg);
+}
+.icone-pulso {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 50px;
+  height: 50px;
+  background-color: #2B2D42; /* Cor do WhatsApp */
+  color: #FEEAC7;
+  border-radius: 50%;
+  animation: pulsar 2s infinite;
+}
+
+@keyframes pulsar {
+  0% {
+    box-shadow: 0 0 0 0 rgba(95, 15, 64, 0.25);
+  }
+  70% {
+    box-shadow: 0 0 0 15px rgba(37, 211, 102, 0); /* Onda se espalha e some */
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(37, 211, 102, 0);
+  }
+}
